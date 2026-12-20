@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>قسطاپی | آزمایشگاه پرداخت</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="brand"><div class="logo">ق</div><div><b>قسطاپی</b><small>آزمایشگاه درگاه اعتباری</small></div></div><div class="mode" id="mode">در حال اتصال...</div></header>
+<main id="dashboard">
+ <section class="intro"><div><p class="eyebrow">پنل پذیرنده</p><h1>مدیریت و تست پرداخت</h1><p>ثبت خرید، پیگیری تراکنش و تعیین تکلیف پرداخت از یک محیط.</p></div><button id="auth" class="secondary">آزمایش دریافت توکن</button></section>
+ <div class="metrics"><article><small>تعداد تراکنش‌ها</small><strong id="total">۰</strong></article><article><small>در انتظار بررسی</small><strong id="pending">۰</strong></article><article><small>تایید نهایی</small><strong id="confirmed">۰</strong></article><article><small>مبلغ تایید نهایی (ریال)</small><strong id="volume">۰</strong></article></div>
+ <div class="grid">
+  <section class="panel"><div class="heading"><h2>ایجاد تراکنش خرید</h2><span class="tag">PURCHASE</span></div>
+  <form id="purchase"><label>شماره فاکتور<input name="invoice" id="invoice" required maxlength="64" pattern="[A-Za-z0-9_-]+" dir="ltr"></label>
+  <label>مبلغ (ریال)<input name="amount" type="number" min="1" step="1" value="300000" required dir="ltr"><small id="toman">۳۰٬۰۰۰ تومان</small></label>
+  <div class="fields"><label>شماره ترمینال<input id="terminal" readonly dir="ltr"></label><label>تاریخ فاکتور<input name="invoiceDate" id="date" required dir="ltr"></label></div>
+  <details><summary>اطلاعات اختیاری پرداخت‌کننده</summary><div class="fields"><label>شماره موبایل<input name="mobileNumber" placeholder="09xxxxxxxxx" dir="ltr"></label><label>کد ملی<input name="nationalCode" placeholder="۱۰ رقم" dir="ltr"></label><label>نام<input name="payerName"></label><label>ایمیل<input type="email" name="payerMail" dir="ltr"></label></div><label>شرح خرید<input name="description" placeholder="خرید آزمایشی"></label></details>
+  <label>آدرس بازگشت<input id="callback" readonly dir="ltr"></label><button class="primary" type="submit">ایجاد لینک پرداخت</button></form></section>
+  <section class="panel"><div class="heading"><h2>جزئیات تراکنش</h2><span class="tag" id="status">انتخاب نشده</span></div>
+   <div id="empty" class="empty">یک تراکنش ایجاد یا از تاریخچه انتخاب کنید.</div>
+   <div id="detail" hidden><div class="receipt"><small>مبلغ خرید</small><strong id="detailAmount"></strong><p id="detailId" dir="ltr"></p></div><dl><div><dt>شناسه پرداخت</dt><dd id="urlId"></dd></div><div><dt>شماره مرجع</dt><dd id="ref"></dd></div><div><dt>کد پیگیری</dt><dd id="track"></dd></div></dl><a id="pay" class="primary link" hidden>ورود به درگاه پرداخت</a><h3>عملیات تراکنش</h3><div class="actions"><button data-op="inquiry">استعلام</button><button data-op="verify">Verify</button><button data-op="details">Verify + جزئیات</button><button data-op="confirm">Confirm نهایی</button><button class="danger" data-op="reverse">برگشت وجه</button></div><p class="hint">Verify و Confirm یکسان نیستند. پس از Confirm نهایی، برگشت از این مسیر مجاز نیست. مهلت اقدام طبق تنظیمات ترمینال است.</p></div>
+  </section>
+ </div>
+ <section class="panel history"><div class="heading"><h2>تاریخچه تراکنش‌ها</h2><button id="refresh" class="secondary">به‌روزرسانی</button></div><label class="search">جستجوی فاکتور<input id="search" placeholder="شماره فاکتور"></label><div class="table-wrap"><table><thead><tr><th>فاکتور</th><th>مبلغ (ریال)</th><th>وضعیت</th><th>زمان ایجاد</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></section>
+ <section class="panel"><div class="heading"><h2>گزارش درخواست و پاسخ API</h2><button id="copy" class="secondary">کپی JSON</button></div><pre id="log" dir="ltr">[]</pre></section>
+</main>
+<main id="checkout" hidden><section class="panel checkout"><div class="logo">ق</div><h1>درگاه آزمایشی قسطاپی</h1><p>هیچ وجه واقعی جابه‌جا نمی‌شود و اطلاعات بانکی دریافت نمی‌شود.</p><div class="receipt"><small>مبلغ پرداخت</small><strong id="checkoutAmount"></strong></div><div class="actions"><button data-sim="paid" class="primary">پرداخت موفق</button><button data-sim="failed">پرداخت ناموفق</button><button data-sim="canceled">انصراف</button><button data-sim="unknown">وضعیت نامشخص</button></div><a href="/">بازگشت به پنل</a></section></main>
+<div id="toast" role="status" hidden></div><footer>GhestaPay · CPG 1.1</footer>
+</body></html>
